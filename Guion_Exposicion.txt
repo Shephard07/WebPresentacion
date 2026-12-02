@@ -1,0 +1,61 @@
+GUION DE APOYO — COMERCIO
+
+1. Presentación
+Equipo
+
+Presentamos Comercio, una aplicación web que reúne ventas, envíos y devoluciones. La exposición se enfoca en el desarrollo de la web y en cómo se integraron los aportes de los cuatro integrantes. Colab y Power BI estarán disponibles al final como recursos.
+
+2. Propósito y equipo
+Equipo
+
+Queremos entender qué se compra, cómo se entrega y qué pedidos se devuelven. Trabajamos con 2000 filas originales, de las cuales quedan 1980 pedidos únicos. Cada integrante trabajó una parte: Jeremy el backend y modelo; Bryan la base visual e indicadores; Cristian ventas y el componente gráfico; Adolfo logística y la interfaz del predictor.
+
+3. Backend y API
+Jeremy Mey Ling Ylasaca Lipa
+
+Mi parte fue preparar el servidor con Express. Se lee el archivo Ecommerce_2000.csv y se conserva un registro por OrderID. Después, las rutas de la API calculan y entregan indicadores y agrupaciones. Así todos los módulos de la web consumen la misma base. Por ejemplo, /api/kpis devuelve las cifras de las tarjetas y acepta filtros por categoría y estación.
+
+4. Modelo en el servidor
+Jeremy Mey Ling Ylasaca Lipa
+
+El backend también incluye una regresión logística binaria para estimar la devolución de un pedido. El código usa 1584 filas para entrenar y 396 para evaluar, manteniendo el orden del archivo. Combina variables numéricas y categóricas, aplica regularización L2 y pondera más las devoluciones porque son menos frecuentes. La interfaz de Adolfo consume este modelo. Sus resultados son los de un prototipo; veremos sus límites en la evaluación.
+
+5. Interfaz y contexto
+Bryan Eloy Cotrina Ortiz
+
+A partir del backend de mi compañero, desarrollé la base de la interfaz con React y Vite. Organicé el menú y el diseño para computadora y celular. También preparé el contexto del problema para explicar qué analizamos, qué información usamos y cómo interpretar los resultados. La idea fue que el usuario pudiera encontrar y entender la información con facilidad.
+
+6. Indicadores y filtros
+Bryan Eloy Cotrina Ortiz
+
+En el resumen conecté seis tarjetas con la ruta /api/kpis. Los filtros por categoría y estación vuelven a consultar los datos. Podemos comparar el resumen general con Electronics en verano: quedan 40 pedidos. El ejemplo de esta presentación usa valores guardados y verificados del dataset; para demostrar la consulta real abrimos la web. El monto incluye pedidos devueltos y no equivale a utilidad.
+
+7. Ventas y pagos
+Cristian Rodrigo Enciso Barzola
+
+Integré los cinco gráficos de ventas y pagos exportados desde Colab: evolución mensual, monto por categoría, pedidos por estación, descuento frente al monto y métodos de pago. Cada gráfico se acompaña de una interpretación. Por ejemplo, diciembre de 2024 tiene el mayor monto mensual. Son imágenes estáticas del dataset completo; no cambian con los filtros del resumen.
+
+8. Componente reutilizable
+Cristian Rodrigo Enciso Barzola
+
+Además preparé ChartCard, un componente reutilizable. Recibe el título, la imagen, el tipo de análisis y la interpretación. Al hacer clic se abre el gráfico ampliado en un modal; también puede descargarse. Esto permite mantener el mismo estilo en los gráficos de ventas y en los de logística.
+
+9. Envíos y devoluciones
+Adolfo Choque Choque
+
+Mi sección integra cinco gráficos sobre la entrega y las devoluciones. Incluye la distribución de pedidos devueltos, los tiempos de envío, las calificaciones y las tasas por categoría. Clothing presenta la mayor tasa de devolución, con 27 casos entre 207 pedidos. Estos resultados ayudan a identificar qué revisar, pero no explican por sí solos las causas de una devolución.
+
+10. Interfaz del predictor
+Adolfo Choque Choque
+
+En esta sección el usuario puede ingresar los datos de un pedido para estimar su riesgo de devolución. El formulario solicita la categoría, el precio, la cantidad, el descuento, los días de envío, el método de pago, el dispositivo y la membresía. Al pulsar el botón de predicción, la interfaz envía los datos al backend y muestra la estimación del modelo, su nivel de riesgo y los factores principales. Mi aporte fue conectar ese formulario con el modelo desarrollado por Jeremy y presentar su respuesta de manera clara. Para demostrarlo podemos abrir el predictor en la web.
+
+11. Evaluación y límites
+Adolfo Choque Choque
+
+La interfaz también muestra las métricas que calcula el backend sobre 396 pedidos de prueba. El modelo identifica 15 de las 28 devoluciones reales, pero genera 136 alertas que no corresponden a devoluciones. Por eso la precisión es 9.93 por ciento. El resultado sirve para demostrar la integración y para reconocer qué debe mejorarse. 
+
+12. Enlaces y archivos
+Equipo
+
+Aquí reunimos los enlaces y archivos de la entrega: la aplicación, el repositorio, los dos Colab, el informe de Power BI y la documentación. Podemos explorar el informe interactivo, descargar su archivo PBIX y abrir o descargar el PDF de documentación.

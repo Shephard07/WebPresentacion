@@ -1,0 +1,127 @@
+{
+  "metrics": {
+    "algoritmo": "Regresión Logística Binaria (L2 + Balanceo de Clases)",
+    "totalMuestras": 1980,
+    "muestrasEntrenamiento": 1584,
+    "muestrasPrueba": 396,
+    "variablesUtilizadas": 29,
+    "accuracy": 62.37,
+    "precision": 9.93,
+    "recall": 53.57,
+    "f1Score": 16.75,
+    "matrizConfusion": {
+      "tp": 15,
+      "tn": 232,
+      "fp": 136,
+      "fn": 13
+    },
+    "topFactores": [
+      {
+        "variable": "cat:Clothing",
+        "peso": 0.4979,
+        "impacto": "Aumenta riesgo"
+      },
+      {
+        "variable": "cat:Grocery",
+        "peso": -0.3617,
+        "impacto": "Reduce riesgo"
+      },
+      {
+        "variable": "pay:Tarjeta de regalo",
+        "peso": -0.3022,
+        "impacto": "Reduce riesgo"
+      },
+      {
+        "variable": "cat:Automotive",
+        "peso": -0.22,
+        "impacto": "Reduce riesgo"
+      },
+      {
+        "variable": "cat:Books",
+        "peso": -0.2133,
+        "impacto": "Reduce riesgo"
+      },
+      {
+        "variable": "cat:Home & Kitchen",
+        "peso": -0.1855,
+        "impacto": "Reduce riesgo"
+      },
+      {
+        "variable": "cat:Beauty & Personal Care",
+        "peso": 0.1741,
+        "impacto": "Aumenta riesgo"
+      },
+      {
+        "variable": "cat:Electronics",
+        "peso": 0.1304,
+        "impacto": "Aumenta riesgo"
+      }
+    ]
+  },
+  "examples": [
+    {
+      "entrada": {
+        "unitPrice": 180,
+        "quantity": 2,
+        "discountPercent": 15,
+        "finalAmount": 306,
+        "shippingDays": 6,
+        "category": "Clothing",
+        "paymentMethod": "Compra ahora, paga después",
+        "deviceType": "Mobile",
+        "membershipTier": "Bronze"
+      },
+      "probabilidadDevolucion": 67.85,
+      "prediccion": "Devuelto",
+      "nivelRiesgo": "Alto",
+      "factoresPrincipales": [
+        {
+          "variable": "cat:Clothing",
+          "contribucion": 0.498
+        },
+        {
+          "variable": "tier:Bronze",
+          "contribucion": 0.128
+        },
+        {
+          "variable": "shippingDays",
+          "contribucion": 0.097
+        },
+        {
+          "variable": "pay:Compra ahora, paga después",
+          "contribucion": 0.076
+        }
+      ]
+    },
+    {
+      "entrada": {
+        "unitPrice": 35,
+        "quantity": 1,
+        "discountPercent": 0,
+        "finalAmount": 35,
+        "shippingDays": 2,
+        "category": "Grocery",
+        "paymentMethod": "Tarjeta de débito",
+        "deviceType": "Desktop",
+        "membershipTier": "Gold"
+      },
+      "probabilidadDevolucion": 38.51,
+      "prediccion": "No Devuelto",
+      "nivelRiesgo": "Bajo",
+      "factoresPrincipales": [
+        {
+          "variable": "cat:Grocery",
+          "contribucion": -0.362
+        },
+        {
+          "variable": "unitPrice",
+          "contribucion": -0.063
+        },
+        {
+          "variable": "shippingDays",
+          "contribucion": -0.061
+        }
+      ]
+    }
+  ]
+}
